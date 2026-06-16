@@ -80,7 +80,7 @@ router.post(
 router.get("/past-analyses", verifyToken, async (req, res) => {
   try {
     const userId = req.user._id; 
-    const resumeArray = await resumeModel.find({ userId: userId });
+    const resumeArray = await resumeModel.find({ userId: userId }).sort({createdAt:-1});
     const history = resumeArray.map((each) => ({
       resumeId: each._id,
       userId: each.userId,
